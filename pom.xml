@@ -7,7 +7,7 @@
   <modules><module>consumer</module><module>provider</module></modules>
   <properties>
     <maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <pact.version>4.7.7</pact.version><junit.version>5.14.4</junit.version><jackson.version>2.22.4</jackson.version><wiremock.version>3.13.2</wiremock.version>
+    <pact.version>4.7.7</pact.version><junit.version>5.14.4</junit.version><jackson.version>2.23.1</jackson.version><wiremock.version>3.13.3</wiremock.version>
     <pact.verifier.publishResults>false</pact.verifier.publishResults><pact.provider.version>local</pact.provider.version><pact.provider.branch>local</pact.provider.branch>
     <catalog.priceShape>number</catalog.priceShape>
   </properties>
@@ -18,7 +18,7 @@
   <dependencies><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency></dependencies>
   <build><plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
-    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version><configuration>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.7.0</version><configuration>
       <useSystemClassLoader>false</useSystemClassLoader><failIfNoTests>true</failIfNoTests>
       <systemPropertyVariables>
         <pact.rootDir>${project.build.directory}/pacts</pact.rootDir><pact.writer.overwrite>true</pact.writer.overwrite><pact_do_not_track>true</pact_do_not_track>
@@ -26,7 +26,7 @@
         <catalog.priceShape>${catalog.priceShape}</catalog.priceShape>
       </systemPropertyVariables>
     </configuration></plugin>
-    <plugin><groupId>com.diffplug.spotless</groupId><artifactId>spotless-maven-plugin</artifactId><version>3.11.0</version><configuration>
+    <plugin><groupId>com.diffplug.spotless</groupId><artifactId>spotless-maven-plugin</artifactId><version>3.12.0</version><configuration>
       <java><googleJavaFormat><version>1.28.0</version></googleJavaFormat></java>
     </configuration><executions><execution><phase>verify</phase><goals><goal>check</goal></goals></execution></executions></plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-pmd-plugin</artifactId><version>3.28.0</version><configuration><targetJdk>21</targetJdk><linkXRef>false</linkXRef><printFailingErrors>true</printFailingErrors></configuration><executions><execution><phase>verify</phase><goals><goal>check</goal></goals></execution></executions></plugin>
